@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Starter — Static Preview</title>
+<meta name="description" content="Static preview of the Atlas Starter WordPress theme front page.">
+<style>
+/* Same design tokens as theme/atlas-starter/style.css */
+:root{
+  --atlas-bg:#ffffff;--atlas-surface:#f6f7f9;--atlas-ink:#14181f;--atlas-muted:#5b6472;
+  --atlas-border:#e3e6eb;--atlas-accent:#1a56db;--atlas-accent-ink:#ffffff;--atlas-radius:12px;
+  --atlas-max:1120px;--atlas-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --atlas-serif:Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--atlas-font);font-size:1rem;line-height:1.6;color:var(--atlas-ink);background:var(--atlas-bg);-webkit-font-smoothing:antialiased}
+a{color:var(--atlas-accent);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--atlas-accent);outline-offset:2px;border-radius:2px}
+.container{width:min(var(--atlas-max),100% - 2.5rem);margin-inline:auto}
+.preview-banner{background:#14181f;color:#fff;text-align:center;padding:.65rem 1rem;font-size:.9rem}
+.preview-banner strong{color:#9ec1ff}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:var(--atlas-ink);color:#fff;padding:.6rem 1rem;z-index:1000}
+.skip-link:focus{left:1rem;top:1rem;width:auto;height:auto}
+.site-header{border-bottom:1px solid var(--atlas-border);background:var(--atlas-bg);position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem}
+.site-branding{display:flex;align-items:center;gap:.75rem}
+.logo-mark{width:40px;height:40px;border-radius:10px;background:var(--atlas-accent);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--atlas-serif);font-size:1.2rem}
+.site-title{font-size:1.15rem;font-weight:700;margin:0}
+.site-title a{color:var(--atlas-ink)}
+.site-description{margin:0;font-size:.85rem;color:var(--atlas-muted)}
+.main-navigation ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem}
+.main-navigation a{color:var(--atlas-ink);font-weight:500;font-size:.95rem}
+.menu-toggle{display:none;background:none;border:1px solid var(--atlas-border);border-radius:8px;padding:.5rem .8rem;font:inherit;font-weight:600;cursor:pointer;color:var(--atlas-ink)}
+.hero{background:var(--atlas-surface);border-bottom:1px solid var(--atlas-border);padding:4rem 0 3.5rem}
+.hero-eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;color:var(--atlas-accent);margin:0 0 .75rem}
+.hero-title{font-family:var(--atlas-serif);font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;margin:0 0 1rem;max-width:20ch}
+.hero-lead{font-size:1.12rem;color:var(--atlas-muted);max-width:58ch;margin:0 0 1.75rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.3rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.btn-primary{background:var(--atlas-accent);color:var(--atlas-accent-ink)}
+.btn-primary:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--atlas-border);color:var(--atlas-ink)}
+.site-main{padding:3rem 0 4rem}
+.section-head{margin-bottom:1.5rem}
+.section-title{font-size:1.5rem;margin:0}
+.section-lead{color:var(--atlas-muted);margin:.35rem 0 0;max-width:60ch}
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.card{border:1px solid var(--atlas-border);border-radius:var(--atlas-radius);overflow:hidden;background:var(--atlas-bg);display:flex;flex-direction:column;transition:box-shadow .15s ease,transform .15s ease}
+.card:hover{box-shadow:0 10px 28px rgba(20,24,31,.08);transform:translateY(-2px)}
+.card-thumb{aspect-ratio:16/10;background:var(--atlas-surface);overflow:hidden;display:block}
+.card-thumb svg{width:100%;height:100%;display:block}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-meta{font-size:.8rem;color:var(--atlas-muted);display:flex;flex-wrap:wrap;gap:.5rem}
+.card-type{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--atlas-accent)}
+.card-title{font-size:1.08rem;line-height:1.35;margin:0}
+.card-title a{color:var(--atlas-ink)}
+.card-excerpt{color:var(--atlas-muted);font-size:.95rem;margin:0}
+.card-link{margin-top:auto;font-weight:600;font-size:.92rem}
+.site-footer{border-top:1px solid var(--atlas-border);background:var(--atlas-surface);padding:2.5rem 0 2rem}
+.footer-inner{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.footer-note{color:var(--atlas-muted);font-size:.9rem;margin:0}
+.footer-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
+.footer-nav a{color:var(--atlas-ink);font-size:.92rem}
+@media(max-width:900px){.posts-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .menu-toggle{display:inline-flex}
+  .main-navigation{position:absolute;left:0;right:0;top:100%;background:var(--atlas-bg);border-bottom:1px solid var(--atlas-border);display:none}
+  .main-navigation.toggled-on{display:block}
+  .main-navigation ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}
+  .main-navigation li a{display:block;padding:.65rem 0;border-bottom:1px solid var(--atlas-border)}
+  .posts-grid{grid-template-columns:1fr}
+  .hero{padding:2.75rem 0 2.5rem}
+  .header-inner{position:relative}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.btn-primary:hover,.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="preview-banner">Static preview of the <strong>Atlas Starter</strong> theme (not a live WordPress install) — same CSS values as <code>style.css</code>.</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="site-branding">
+      <span class="logo-mark" aria-hidden="true">A</span>
+      <div>
+        <p class="site-title"><a href="#">Atlas Studio</a></p>
+        <p class="site-description">Websites &amp; automation for small businesses</p>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+    <nav class="main-navigation" id="site-navigation" aria-label="Primary">
+      <ul id="primary-menu">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <p class="hero-eyebrow">Atlas Starter</p>
+      <h1 class="hero-title" id="hero-title">A clean foundation for your next site.</h1>
+      <p class="hero-lead">Responsive, accessible and easy to customise — change the accent colour in the Customizer and make it yours. This preview renders the theme's front page with placeholder content.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See the projects</a>
+        <a class="btn btn-ghost" href="#about">About</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="site-main">
+    <div class="container">
+      <div class="section-head" id="projects">
+        <h2 class="section-title">Latest projects</h2>
+        <p class="section-lead">Rendered in WordPress by the <code>[atlas_projects]</code> shortcode from the companion plugin. Placeholder cards below use inline SVG — no external assets.</p>
+      </div>
+
+      <div class="posts-grid">
+        <article class="card">
+          <a class="card-thumb" href="#projects" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Placeholder cover for Café website project"><rect width="640" height="400" fill="#1a56db"/><circle cx="470" cy="110" r="130" fill="#ffffff" opacity="0.18"/><rect x="56" y="240" width="300" height="26" rx="13" fill="#fff" opacity="0.85"/><rect x="56" y="282" width="200" height="18" rx="9" fill="#fff" opacity="0.55"/><text x="56" y="120" font-family="Georgia,serif" font-size="44" fill="#fff">Café</text></svg>
+          </a>
+          <div class="card-body">
+            <p class="card-type">Websites</p>
+            <h3 class="card-title"><a href="#projects">Café website with online menu</a></h3>
+            <p class="card-excerpt">Placeholder project. In WordPress this card shows the project's featured image, type, title and excerpt — all escaped on output.</p>
+            <a class="card-link" href="#projects">View Café website with online menu <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-thumb" href="#projects" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Placeholder cover for Clothing store project"><rect width="640" height="400" fill="#14181f"/><rect x="56" y="56" width="528" height="288" rx="18" fill="none" stroke="#fff" stroke-width="3" opacity="0.5"/><circle cx="320" cy="200" r="70" fill="#1a56db"/><text x="320" y="214" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#fff">Shop</text></svg>
+          </a>
+          <div class="card-body">
+            <p class="card-type">E-commerce</p>
+            <h3 class="card-title"><a href="#projects">Clothing store with product grid</a></h3>
+            <p class="card-excerpt">Placeholder project. Filtered views use the <code>type</code> shortcode attribute, sanitised before it reaches the query.</p>
+            <a class="card-link" href="#projects">View Clothing store with product grid <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-thumb" href="#projects" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Placeholder cover for Booking automation project"><rect width="640" height="400" fill="#f6f7f9"/><rect x="80" y="70" width="480" height="260" rx="16" fill="#fff" stroke="#e3e6eb" stroke-width="3"/><rect x="110" y="105" width="220" height="22" rx="11" fill="#14181f"/><rect x="110" y="150" width="420" height="14" rx="7" fill="#e3e6eb"/><rect x="110" y="180" width="360" height="14" rx="7" fill="#e3e6eb"/><rect x="110" y="230" width="160" height="44" rx="22" fill="#1a56db"/></svg>
+          </a>
+          <div class="card-body">
+            <p class="card-type">Automation</p>
+            <h3 class="card-title"><a href="#projects">Booking automation for a salon</a></h3>
+            <p class="card-excerpt">Placeholder project. Grid columns and excerpt visibility come from Settings → Atlas Projects in the admin.</p>
+            <a class="card-link" href="#projects">View Booking automation for a salon <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-thumb" href="#projects" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Placeholder cover for NGO site project"><rect width="640" height="400" fill="#1a56db" opacity="0.12"/><circle cx="320" cy="190" r="95" fill="#1a56db"/><text x="320" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#fff">NGO</text></svg>
+          </a>
+          <div class="card-body">
+            <p class="card-type">Websites</p>
+            <h3 class="card-title"><a href="#projects">NGO site with donation pages</a></h3>
+            <p class="card-excerpt">Placeholder project representing the kind of client site this theme is built for. No real client data is used anywhere in this repo.</p>
+            <a class="card-link" href="#projects">View NGO site with donation pages <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-thumb" href="#projects" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Placeholder cover for Coaching site project"><rect width="640" height="400" fill="#14181f"/><path d="M80 300 L220 180 L340 240 L560 90" fill="none" stroke="#9ec1ff" stroke-width="10" stroke-linecap="round"/><circle cx="560" cy="90" r="16" fill="#fff"/></svg>
+          </a>
+          <div class="card-body">
+            <p class="card-type">Websites</p>
+            <h3 class="card-title"><a href="#projects">Coaching institute site</a></h3>
+            <p class="card-excerpt">Placeholder project. Cards are keyboard-focusable with a visible focus ring, and motion respects prefers-reduced-motion.</p>
+            <a class="card-link" href="#projects">View Coaching institute site <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-thumb" href="#projects" aria-hidden="true" tabindex="-1">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Placeholder cover for Finance consultancy project"><rect width="640" height="400" fill="#f6f7f9"/><rect x="90" y="240" width="70" height="90" fill="#1a56db"/><rect x="190" y="190" width="70" height="140" fill="#14181f"/><rect x="290" y="140" width="70" height="190" fill="#1a56db"/><rect x="390" y="95" width="70" height="235" fill="#14181f"/><line x1="70" y1="330" x2="570" y2="330" stroke="#5b6472" stroke-width="3"/></svg>
+          </a>
+          <div class="card-body">
+            <p class="card-type">Consultancy</p>
+            <h3 class="card-title"><a href="#projects">Finance consultancy site</a></h3>
+            <p class="card-excerpt">Placeholder project. On mobile the grid collapses to one column and the navigation becomes a toggle with aria-expanded.</p>
+            <a class="card-link" href="#projects">View Finance consultancy site <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-head" id="about" style="margin-top:3rem">
+        <h2 class="section-title">About this preview</h2>
+        <p class="section-lead">This is a static HTML mock of the Atlas Starter front page so the design can be reviewed without a WordPress install. The real theme renders the same layout from PHP templates (<code>index.php</code>, <code>template-parts/content.php</code>) and the Atlas Projects plugin.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-inner">
+    <p class="footer-note">© 2026 Atlas Studio. Built with the Atlas Starter theme. (Placeholder footer text.)</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Same behaviour as theme/atlas-starter/assets/js/navigation.js
+(function(){'use strict';var t=document.getElementById('menu-toggle'),n=document.getElementById('site-navigation');if(!t||!n)return;function s(o){n.classList.toggle('toggled-on',o);t.setAttribute('aria-expanded',o?'true':'false')}function o(){return t.getAttribute('aria-expanded')==='true'}t.addEventListener('click',function(){s(!o())});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o()){s(false);t.focus()}});n.addEventListener('click',function(e){var l=e.target.closest?e.target.closest('a'):null;if(l&&window.innerWidth<=640)s(false)});var r;window.addEventListener('resize',function(){clearTimeout(r);r=setTimeout(function(){if(window.innerWidth>640)s(false)},120)})})();
+</script>
+</body>
+</html>

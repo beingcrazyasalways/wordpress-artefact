@@ -1,0 +1,598 @@
+/*
+Theme Name: Atlas Starter
+Theme URI: https://github.com/beingcrazyasalways/wordpress-artefact
+Author: Suryansh Thakur
+Author URI: https://github.com/beingcrazyasalways
+Description: A clean, accessible starter theme for portfolio and small-business sites. Responsive layout, Customizer accent colour, project grid, and a mobile navigation toggle — built to WordPress coding standards.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: atlas-starter
+Tags: portfolio, blog, custom-logo, custom-menu, featured-images, accessibility-ready
+Requires at least: 6.0
+Requires PHP: 7.4
+*/
+
+/* ==========================================================================
+   Atlas Starter — design tokens
+   ========================================================================== */
+
+:root {
+	--atlas-bg: #ffffff;
+	--atlas-surface: #f6f7f9;
+	--atlas-ink: #14181f;
+	--atlas-muted: #5b6472;
+	--atlas-border: #e3e6eb;
+	--atlas-accent: #1a56db; /* overridden via Customizer inline style */
+	--atlas-accent-ink: #ffffff;
+	--atlas-radius: 12px;
+	--atlas-max: 1120px;
+	--atlas-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--atlas-serif: Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: var(--atlas-font);
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--atlas-ink);
+	background: var(--atlas-bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--atlas-accent);
+	text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+	outline: 3px solid var(--atlas-accent);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Skip link */
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	z-index: 1000;
+	background: var(--atlas-ink);
+	color: #fff;
+	padding: 0.6rem 1rem;
+}
+
+.skip-link:focus {
+	left: 1rem;
+	top: 1rem;
+	width: auto;
+	height: auto;
+}
+
+/* Text visible only to screen readers (standard WordPress utility). */
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+	background-color: var(--atlas-ink);
+	clip-path: none;
+	color: #fff;
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 700;
+	height: auto;
+	left: 1rem;
+	line-height: normal;
+	padding: 0.6rem 1rem;
+	text-decoration: none;
+	top: 1rem;
+	width: auto;
+	z-index: 100000;
+}
+
+.container {
+	width: min(var(--atlas-max), 100% - 2.5rem);
+	margin-inline: auto;
+}
+
+/* ==========================================================================
+   Header / navigation
+   ========================================================================== */
+
+.site-header {
+	border-bottom: 1px solid var(--atlas-border);
+	background: var(--atlas-bg);
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+
+.header-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.9rem;
+}
+
+.site-branding {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.custom-logo-link img {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+}
+
+.site-title {
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	margin: 0;
+}
+
+.site-title a {
+	color: var(--atlas-ink);
+}
+
+.site-description {
+	margin: 0;
+	font-size: 0.85rem;
+	color: var(--atlas-muted);
+}
+
+.main-navigation ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 1.5rem;
+}
+
+.main-navigation a {
+	color: var(--atlas-ink);
+	font-weight: 500;
+	font-size: 0.95rem;
+}
+
+.main-navigation .current-menu-item > a,
+.main-navigation .current_page_item > a {
+	color: var(--atlas-accent);
+}
+
+.menu-toggle {
+	display: none;
+	background: none;
+	border: 1px solid var(--atlas-border);
+	border-radius: 8px;
+	padding: 0.5rem 0.8rem;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	color: var(--atlas-ink);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+	background: var(--atlas-surface);
+	border-bottom: 1px solid var(--atlas-border);
+	padding: 4rem 0 3.5rem;
+}
+
+.hero-eyebrow {
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--atlas-accent);
+	margin: 0 0 0.75rem;
+}
+
+.hero-title {
+	font-family: var(--atlas-serif);
+	font-size: clamp(2rem, 4.5vw, 3.2rem);
+	line-height: 1.12;
+	margin: 0 0 1rem;
+	max-width: 20ch;
+}
+
+.hero-lead {
+	font-size: 1.12rem;
+	color: var(--atlas-muted);
+	max-width: 58ch;
+	margin: 0 0 1.75rem;
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.7rem 1.3rem;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 0.95rem;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-primary {
+	background: var(--atlas-accent);
+	color: var(--atlas-accent-ink);
+}
+
+.btn-primary:hover {
+	text-decoration: none;
+	transform: translateY(-1px);
+}
+
+.btn-ghost {
+	background: transparent;
+	border-color: var(--atlas-border);
+	color: var(--atlas-ink);
+}
+
+/* ==========================================================================
+   Content / project grid
+   ========================================================================== */
+
+.site-main {
+	padding: 3rem 0 4rem;
+}
+
+.section-head {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.section-title {
+	font-size: 1.5rem;
+	margin: 0;
+}
+
+.section-lead {
+	color: var(--atlas-muted);
+	margin: 0.35rem 0 0;
+	max-width: 60ch;
+}
+
+.posts-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.25rem;
+}
+
+.card {
+	border: 1px solid var(--atlas-border);
+	border-radius: var(--atlas-radius);
+	overflow: hidden;
+	background: var(--atlas-bg);
+	display: flex;
+	flex-direction: column;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+	box-shadow: 0 10px 28px rgba(20, 24, 31, 0.08);
+	transform: translateY(-2px);
+}
+
+.card-thumb {
+	aspect-ratio: 16 / 10;
+	background: var(--atlas-surface);
+	overflow: hidden;
+}
+
+.card-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.card-body {
+	padding: 1.1rem 1.15rem 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	flex: 1;
+}
+
+.card-meta {
+	font-size: 0.8rem;
+	color: var(--atlas-muted);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.card-title {
+	font-size: 1.08rem;
+	line-height: 1.35;
+	margin: 0;
+}
+
+.card-title a {
+	color: var(--atlas-ink);
+}
+
+.card-excerpt {
+	color: var(--atlas-muted);
+	font-size: 0.95rem;
+	margin: 0;
+}
+
+.card-link {
+	margin-top: auto;
+	font-weight: 600;
+	font-size: 0.92rem;
+}
+
+/* Single / page */
+.entry-header {
+	margin-bottom: 1.5rem;
+}
+
+.entry-title {
+	font-family: var(--atlas-serif);
+	font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+	line-height: 1.2;
+	margin: 0 0 0.5rem;
+}
+
+.entry-meta {
+	color: var(--atlas-muted);
+	font-size: 0.9rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.entry-content {
+	max-width: 72ch;
+}
+
+.entry-content p {
+	margin: 0 0 1.1rem;
+}
+
+.entry-content h2,
+.entry-content h3 {
+	line-height: 1.3;
+	margin: 2rem 0 0.75rem;
+}
+
+.post-thumbnail {
+	margin-bottom: 1.5rem;
+	border-radius: var(--atlas-radius);
+	overflow: hidden;
+}
+
+/* Pagination */
+.pagination {
+	margin-top: 2.5rem;
+	display: flex;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+}
+
+.pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.4rem;
+	height: 2.4rem;
+	padding: 0 0.6rem;
+	border: 1px solid var(--atlas-border);
+	border-radius: 8px;
+	color: var(--atlas-ink);
+	font-weight: 500;
+}
+
+.pagination .current {
+	background: var(--atlas-accent);
+	border-color: var(--atlas-accent);
+	color: #fff;
+}
+
+/* Widgets */
+.widget-area {
+	margin-top: 3rem;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.25rem;
+}
+
+.widget {
+	background: var(--atlas-surface);
+	border: 1px solid var(--atlas-border);
+	border-radius: var(--atlas-radius);
+	padding: 1.1rem 1.2rem;
+}
+
+.widget-title {
+	margin: 0 0 0.6rem;
+	font-size: 1rem;
+}
+
+.widget ul {
+	margin: 0;
+	padding-left: 1.1rem;
+}
+
+/* 404 */
+.error-404 {
+	text-align: center;
+	padding: 3rem 0;
+}
+
+.error-code {
+	font-family: var(--atlas-serif);
+	font-size: 4rem;
+	margin: 0;
+	color: var(--atlas-accent);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+	border-top: 1px solid var(--atlas-border);
+	background: var(--atlas-surface);
+	padding: 2.5rem 0 2rem;
+	margin-top: auto;
+}
+
+.footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.footer-note {
+	color: var(--atlas-muted);
+	font-size: 0.9rem;
+	margin: 0;
+}
+
+.footer-nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 1.25rem;
+	flex-wrap: wrap;
+}
+
+.footer-nav a {
+	color: var(--atlas-ink);
+	font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+	.posts-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.widget-area {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.menu-toggle {
+		display: inline-flex;
+	}
+	.main-navigation {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 100%;
+		background: var(--atlas-bg);
+		border-bottom: 1px solid var(--atlas-border);
+		display: none;
+	}
+	.main-navigation.toggled-on {
+		display: block;
+	}
+	.main-navigation ul {
+		flex-direction: column;
+		gap: 0;
+		padding: 0.5rem 1.25rem 1rem;
+	}
+	.main-navigation li a {
+		display: block;
+		padding: 0.65rem 0;
+		border-bottom: 1px solid var(--atlas-border);
+	}
+	.main-navigation li:last-child a {
+		border-bottom: 0;
+	}
+	.posts-grid {
+		grid-template-columns: 1fr;
+	}
+	.widget-area {
+		grid-template-columns: 1fr;
+	}
+	.hero {
+		padding: 2.75rem 0 2.5rem;
+	}
+	.header-inner {
+		position: relative;
+	}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+	.btn-primary:hover,
+	.card:hover {
+		transform: none;
+	}
+}
