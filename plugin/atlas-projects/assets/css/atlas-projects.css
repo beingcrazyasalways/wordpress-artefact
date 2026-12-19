@@ -1,0 +1,138 @@
+/*
+ * Atlas Projects — shortcode grid styles.
+ * Loaded only on pages that contain the [atlas_projects] shortcode
+ * (see atlas_projects_enqueue_assets in atlas-projects.php).
+ */
+
+.atlas-projects-grid {
+	display: grid;
+	gap: 1.25rem;
+	margin: 1.5rem 0;
+}
+
+.atlas-projects-cols-1 { grid-template-columns: 1fr; }
+.atlas-projects-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.atlas-projects-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.atlas-projects-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.atlas-project-card {
+	border: 1px solid #e3e6eb;
+	border-radius: 12px;
+	overflow: hidden;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.atlas-project-card:hover {
+	box-shadow: 0 10px 28px rgba(20, 24, 31, 0.08);
+	transform: translateY(-2px);
+}
+
+.atlas-project-card:focus-within {
+	outline: 3px solid var(--atlas-accent, #1a56db);
+	outline-offset: 2px;
+}
+
+.atlas-project-thumb {
+	aspect-ratio: 16 / 10;
+	background: #f6f7f9;
+	overflow: hidden;
+	display: block;
+}
+
+.atlas-project-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.atlas-project-body {
+	padding: 1.05rem 1.15rem 1.2rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	flex: 1;
+}
+
+.atlas-project-type {
+	margin: 0;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--atlas-accent, #1a56db);
+}
+
+.atlas-project-title {
+	margin: 0;
+	font-size: 1.05rem;
+	line-height: 1.35;
+}
+
+.atlas-project-title a {
+	color: #14181f;
+	text-decoration: none;
+}
+
+.atlas-project-title a:hover,
+.atlas-project-title a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.atlas-project-excerpt {
+	color: #5b6472;
+	font-size: 0.94rem;
+}
+
+.atlas-project-excerpt p {
+	margin: 0;
+}
+
+.atlas-project-link {
+	margin-top: auto;
+	font-weight: 600;
+	font-size: 0.92rem;
+	color: var(--atlas-accent, #1a56db);
+	text-decoration: none;
+}
+
+.atlas-project-link:hover,
+.atlas-project-link:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.atlas-projects-empty {
+	color: #5b6472;
+	border: 1px dashed #e3e6eb;
+	border-radius: 12px;
+	padding: 1.25rem;
+	text-align: center;
+}
+
+/* Responsive: collapse columns on smaller screens regardless of the setting. */
+@media (max-width: 900px) {
+	.atlas-projects-cols-3,
+	.atlas-projects-cols-4 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 560px) {
+	.atlas-projects-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.atlas-project-card {
+		transition: none;
+	}
+	.atlas-project-card:hover {
+		transform: none;
+	}
+}
